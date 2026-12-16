@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-void: #050814;
+  --bg-midnight: #080d1f;
+  --bg-panel: rgba(13, 20, 46, 0.72);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --accent-cyan: #00f0ff;
+  --accent-violet: #8b5cf6;
+  --accent-magenta: #ec4899;
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100%;
+}
+
+/* Custom accessible focus indicators */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+/* Skip link & screen reader utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> top-layer modal best practices */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: min(92vw, 760px);
+  max-height: 90vh;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.22s ease-out,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+dialog[open]:modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog[open]:modal {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(3, 6, 18, 0.78);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition:
+    opacity 0.22s ease-out,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog:modal,
+  dialog::backdrop {
+    transition-duration: 0.05s;
+    transform: none;
+  }
+}
+
+/* Temporal glass surfaces */
+.temporal-panel {
+  background: linear-gradient(155deg, rgba(16, 25, 56, 0.82) 0%, rgba(8, 13, 31, 0.9) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.temporal-panel-glow {
+  background: linear-gradient(155deg, rgba(16, 26, 62, 0.88) 0%, rgba(8, 13, 31, 0.94) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+}
+
+/* Subtle ambient background mesh drift (disabled under reduced motion or paused state) */
+@keyframes temporalDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes temporalSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ambient-mesh {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-mesh.is-playing {
+    animation: temporalDrift 22s ease-in-out infinite;
+  }
+  .temporal-ring-spin.is-playing {
+    animation: temporalSpinSlow 50s linear infinite;
+  }
+  .temporal-ring-spin-reverse.is-playing {
+    animation: temporalSpinSlow 68s linear infinite reverse;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 13, 31, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.42);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.45);
+}
